@@ -1,0 +1,16 @@
+{
+  "name": "BravoLog",
+  "short_name": "BravoLog",
+  "description": "Premium digital boat log — track voyages, crew, maintenance, and memories.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060d18",
+  "theme_color": "#0a1628",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1628">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>BravoLog — Digital Boat Log</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Splash / Loading -->
+    <div id="splash" class="splash">
+      <div class="splash-content">
+        <div class="splash-icon">⚓</div>
+        <h1 class="splash-title">BravoLog</h1>
+        <p class="splash-sub">Your voyages. Perfected.</p>
+        <div class="splash-loader"><div class="loader-bar"></div></div>
+      </div>
+    </div>
+
+    <!-- Main App Shell -->
+    <div id="app-shell" class="app-shell hidden">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button class="menu-btn" id="menuBtn" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+          <h1 class="logo">Bravo<span>Log</span></h1>
+        </div>
+        <div class="top-bar-right">
+          <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot" id="notifDot"></span>
+          </button>
+          <div class="avatar" id="avatarBtn">LB</div>
+        </div>
+      </header>
+
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <span class="sidebar-icon">⚓</span>
+            <span>BravoLog</span>
+          </div>
+          <button class="sidebar-close" id="sidebarClose">✕</button>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active" data-view="dashboard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="#" class="nav-item" data-view="trips">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+            <span>Voyages</span>
+          </a>
+          <a href="#" class="nav-item" data-view="photos">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Photos</span>
+          </a>
+          <a href="#" class="nav-item" data-view="crew">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Crew</span>
+          </a>
+          <a href="#" class="nav-item" data-view="maintenance">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span>Maintenance</span>
+          </a>
+          <a href="#" class="nav-item" data-view="settings">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="vessel-badge">
+            <span class="vessel-icon">🚤</span>
+            <div>
+              <div class="vessel-name" id="sidebarVesselName">My Vessel</div>
+              <div class="vessel-type" id="sidebarVesselType">Set up in settings</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <!-- Views Container -->
+      <main class="main-content" id="mainContent">
+
+        <!-- ========== DASHBOARD ========== -->
+        <section class="view active" id="view-dashboard">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title">Dashboard</h2>
+              <p class="view-subtitle" id="dashGreeting">Good morning, Captain</p>
+            </div>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-value" id="statTrips">0</span>
+                <span class="stat-label">Voyages</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon gold">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-value" id="statHours">0</span>
+                <span class="stat-label">Hours</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon teal">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-value" id="statNm">0</span>
+                <span class="stat-label">Naut. Miles</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon rose">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-value" id="statPhotos">0</span>
+                <span class="stat-label">Photos</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weather Card -->
+          <div class="weather-card glass-card">
+            <div class="weather-header">
+              <h3>Current Conditions</h3>
+              <button class="refresh-btn" id="refreshWeather">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              </button>
+            </div>
+            <div class="weather-body">
+              <div class="weather-main">
+                <span class="weather-icon" id="weatherIcon">🌤</span>
+                <div>
+                  <span class="weather-temp" id="weatherTemp">--°F</span>
+                  <span class="weather-desc" id="weatherDesc">Loading...</span>
+                </div>
+              </div>
+              <div class="weather-details">
+                <div class="weather-detail">
+                  <span class="wd-label">Wind</span>
+                  <span class="wd-value" id="weatherWind">-- kts</span>
+                </div>
+                <div class="weather-detail">
+                  <span class="wd-label">Gusts</span>
+                  <span class="wd-value" id="weatherGusts">-- kts</span>
+                </div>
+                <div class="weather-detail">
+                  <span class="wd-label">Seas</span>
+                  <span class="wd-value" id="weatherSeas">-- ft</span>
+                </div>
+                <div class="weather-detail">
+                  <span class="wd-label">Visibility</span>
+                  <span class="wd-value" id="weatherVis">-- mi</span>
+                </div>
+              </div>
+            </div>
+            <div class="weather-location" id="weatherLocation">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="weatherLocText">Locating...</span>
+            </div>
+          </div>
+
+          <!-- Recent Trips -->
+          <div class="section-header">
+            <h3>Recent Voyages</h3>
+            <button class="text-btn" data-navigate="trips">View all</button>
+          </div>
+          <div class="recent-trips" id="recentTrips">
+            <div class="empty-state">
+              <div class="empty-icon">🧭</div>
+              <p>No voyages logged yet</p>
+              <button class="btn btn-primary" data-action="newTrip">Log Your First Voyage</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VOYAGES ========== -->
+        <section class="view" id="view-trips">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title">Voyages</h2>
+              <p class="view-subtitle">Your complete sailing history</p>
+            </div>
+            <button class="btn btn-primary" data-action="newTrip">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              New Voyage
+            </button>
+          </div>
+
+          <!-- Filters -->
+          <div class="filters-bar">
+            <input type="text" class="search-input" id="tripSearch" placeholder="Search voyages...">
+            <select class="filter-select" id="tripFilter">
+              <option value="all">All Voyages</option>
+              <option value="recent">Last 30 Days</option>
+              <option value="long">Long Passages</option>
+            </select>
+          </div>
+
+          <div class="trips-list" id="tripsList">
+            <div class="empty-state">
+              <div class="empty-icon">⛵</div>
+              <p>No voyages yet. Start logging!</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== NEW TRIP FORM ========== -->
+        <section class="view" id="view-newtrip">
+          <div class="view-header">
+            <div>
+              <button class="back-btn" data-navigate="trips">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                Back
+              </button>
+              <h2 class="view-title">Log New Voyage</h2>
+            </div>
+          </div>
+          <form class="trip-form glass-card" id="tripForm">
+            <div class="form-section">
+              <h3 class="form-section-title">Voyage Details</h3>
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label>Voyage Name</label>
+                  <input type="text" id="tripName" placeholder="e.g., Weekend to Catalina" required>
+                </div>
+                <div class="form-group">
+                  <label>Departure Port</label>
+                  <input type="text" id="tripFrom" placeholder="e.g., Marina del Rey" required>
+                </div>
+                <div class="form-group">
+                  <label>Arrival Port</label>
+                  <input type="text" id="tripTo" placeholder="e.g., Avalon Harbor">
+                </div>
+                <div class="form-group">
+                  <label>Departure Date & Time</label>
+                  <input type="datetime-local" id="tripStart" required>
+                </div>
+                <div class="form-group">
+                  <label>Arrival Date & Time</label>
+                  <input type="datetime-local" id="tripEnd">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="form-section-title">Conditions</h3>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Weather</label>
+                  <select id="tripWeather">
+                    <option value="clear">Clear / Sunny</option>
+                    <option value="partly-cloudy">Partly Cloudy</option>
+                    <option value="overcast">Overcast</option>
+                    <option value="rain">Rain</option>
+                    <option value="storm">Storm</option>
+                    <option value="fog">Fog</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Wind Speed (kts)</label>
+                  <input type="number" id="tripWind" placeholder="0" min="0">
+                </div>
+                <div class="form-group">
+                  <label>Wind Direction</label>
+                  <select id="tripWindDir">
+                    <option value="N">N</option><option value="NE">NE</option>
+                    <option value="E">E</option><option value="SE">SE</option>
+                    <option value="S">S</option><option value="SW">SW</option>
+                    <option value="W">W</option><option value="NW">NW</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Sea State</label>
+                  <select id="tripSeas">
+                    <option value="calm">Calm (< 1 ft)</option>
+                    <option value="smooth">Smooth (1-2 ft)</option>
+                    <option value="slight">Slight (2-4 ft)</option>
+                    <option value="moderate">Moderate (4-8 ft)</option>
+                    <option value="rough">Rough (8-13 ft)</option>
+                    <option value="very-rough">Very Rough (13+ ft)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="form-section-title">Navigation & Engine</h3>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Distance (nm)</label>
+                  <input type="number" id="tripDistance" placeholder="0" min="0" step="0.1">
+                </div>
+                <div class="form-group">
+                  <label>Engine Hours</label>
+                  <input type="number" id="tripEngineHours" placeholder="0" min="0" step="0.1">
+                </div>
+                <div class="form-group">
+                  <label>Fuel Used (gal)</label>
+                  <input type="number" id="tripFuel" placeholder="0" min="0" step="0.1">
+                </div>
+                <div class="form-group">
+                  <label>Avg Speed (kts)</label>
+                  <input type="number" id="tripSpeed" placeholder="0" min="0" step="0.1">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="form-section-title">Crew Aboard</h3>
+              <div class="crew-picker" id="crewPicker">
+                <p class="muted">Add crew members in the Crew section first</p>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="form-section-title">Photos</h3>
+              <div class="photo-upload-area" id="tripPhotoUpload">
+                <input type="file" id="tripPhotoInput" multiple accept="image/*" hidden>
+                <div class="upload-placeholder" id="uploadPlaceholder">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <p>Tap to add photos or drag & drop</p>
+                  <span class="upload-hint">JPG, PNG up to 10MB each</span>
+                </div>
+                <div class="photo-preview-grid" id="photoPreviewGrid"></div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="form-section-title">Notes</h3>
+              <div class="form-group full">
+                <textarea id="tripNotes" rows="4" placeholder="Any observations, incidents, radio logs, or memorable moments..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" data-navigate="trips">Cancel</button>
+              <button type="submit" class="btn btn-primary btn-lg">Save Voyage</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ========== TRIP DETAIL ========== -->
+        <section class="view" id="view-tripdetail">
+          <div class="view-header">
+            <div>
+              <button class="back-btn" data-navigate="trips">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                Back
+              </button>
+              <h2 class="view-title" id="detailTitle">Voyage Details</h2>
+            </div>
+            <button class="btn btn-danger-ghost" id="deleteTrip">Delete</button>
+          </div>
+          <div id="tripDetailContent"></div>
+        </section>
+
+        <!-- ========== PHOTOS ========== -->
+        <section class="view" id="view-photos">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title">Photos</h2>
+              <p class="view-subtitle">Memories from the water</p>
+            </div>
+            <button class="btn btn-primary" id="uploadPhotosBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Upload
+            </button>
+          </div>
+          <input type="file" id="galleryPhotoInput" multiple accept="image/*" hidden>
+          <div class="photo-gallery" id="photoGallery">
+            <div class="empty-state">
+              <div class="empty-icon">📸</div>
+              <p>No photos yet. Upload some memories!</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== CREW ========== -->
+        <section class="view" id="view-crew">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title">Crew</h2>
+              <p class="view-subtitle">Your sailing companions</p>
+            </div>
+            <button class="btn btn-primary" id="addCrewBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Crew
+            </button>
+          </div>
+          <div class="crew-list" id="crewList">
+            <div class="empty-state">
+              <div class="empty-icon">👥</div>
+              <p>No crew members added yet</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== MAINTENANCE ========== -->
+        <section class="view" id="view-maintenance">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title">Maintenance</h2>
+              <p class="view-subtitle">Keep your vessel shipshape</p>
+            </div>
+            <button class="btn btn-primary" id="addMaintenanceBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Log Work
+            </button>
+          </div>
+          <!-- Engine Hours Summary -->
+          <div class="engine-summary glass-card" id="engineSummary">
+            <div class="engine-stat">
+              <span class="engine-value" id="totalEngineHours">0</span>
+              <span class="engine-label">Total Engine Hours</span>
+            </div>
+            <div class="engine-stat">
+              <span class="engine-value" id="totalFuel">0</span>
+              <span class="engine-label">Total Fuel (gal)</span>
+            </div>
+            <div class="engine-stat">
+              <span class="engine-value" id="avgFuelRate">0</span>
+              <span class="engine-label">Avg GPH</span>
+            </div>
+          </div>
+          <div class="maintenance-list" id="maintenanceList">
+            <div class="empty-state">
+              <div class="empty-icon">🔧</div>
+              <p>No maintenance records yet</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== SETTINGS ========== -->
+        <section class="view" id="view-settings">
+          <div class="view-header">
+            <div>
+              <h2 class="view-title">Settings</h2>
+              <p class="view-subtitle">Customize BravoLog</p>
+            </div>
+          </div>
+          <div class="settings-content">
+            <div class="settings-section glass-card">
+              <h3>Vessel Information</h3>
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label>Vessel Name</label>
+                  <input type="text" id="settVesselName" placeholder="e.g., Sea Breeze">
+                </div>
+                <div class="form-group">
+                  <label>Vessel Type</label>
+                  <select id="settVesselType">
+                    <option value="sailboat">Sailboat</option>
+                    <option value="powerboat">Powerboat</option>
+                    <option value="catamaran">Catamaran</option>
+                    <option value="trawler">Trawler</option>
+                    <option value="center-console">Center Console</option>
+                    <option value="yacht">Yacht</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Length (ft)</label>
+                  <input type="number" id="settVesselLength" placeholder="0">
+                </div>
+                <div class="form-group">
+                  <label>Year</label>
+                  <input type="number" id="settVesselYear" placeholder="2024">
+                </div>
+                <div class="form-group">
+                  <label>Make / Builder</label>
+                  <input type="text" id="settVesselMake" placeholder="e.g., Boston Whaler">
+                </div>
+                <div class="form-group">
+                  <label>Model</label>
+                  <input type="text" id="settVesselModel" placeholder="e.g., Outrage 330">
+                </div>
+                <div class="form-group">
+                  <label>HIN</label>
+                  <input type="text" id="settVesselHIN" placeholder="Hull ID Number">
+                </div>
+                <div class="form-group">
+                  <label>Home Port</label>
+                  <input type="text" id="settHomePort" placeholder="e.g., Marina del Rey, CA">
+                </div>
+              </div>
+              <button class="btn btn-primary" id="saveSettings" style="margin-top:1.5rem">Save Settings</button>
+            </div>
+            <div class="settings-section glass-card">
+              <h3>Data Management</h3>
+              <p class="muted" style="margin-bottom:1rem">Your data is stored locally on this device.</p>
+              <div class="settings-actions">
+                <button class="btn btn-ghost" id="exportData">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Export JSON
+                </button>
+                <button class="btn btn-ghost" id="importData">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  Import JSON
+                </button>
+                <input type="file" id="importFileInput" accept=".json" hidden>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Nav (Mobile) -->
+      <nav class="bottom-nav">
+        <a href="#" class="bnav-item active" data-view="dashboard">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Home</span>
+        </a>
+        <a href="#" class="bnav-item" data-view="trips">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+          <span>Voyages</span>
+        </a>
+        <a href="#" class="bnav-fab" data-action="newTrip" aria-label="New Voyage">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </a>
+        <a href="#" class="bnav-item" data-view="photos">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Photos</span>
+        </a>
+        <a href="#" class="bnav-item" data-view="crew">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          <span>Crew</span>
+        </a>
+      </nav>
+
+      <!-- FAB (Desktop) -->
+      <button class="fab desktop-only" data-action="newTrip" aria-label="New Voyage">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal glass-card" id="modalContent"></div>
+    </div>
+
+    <!-- Photo Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="lightboxClose">✕</button>
+      <img id="lightboxImg" src="" alt="Photo">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
