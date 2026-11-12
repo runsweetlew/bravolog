@@ -164,7 +164,7 @@
 
     // Stats
     $('#statTrips').textContent = trips.length;
-    const totalHours = trips.reduce((s, t) => s + (parseFloat(t.engineHours) || 0), 0);
+    const totalHours = trips.reduce((s, t) => s + (parseFloat(t.portHours) || 0) + (parseFloat(t.stbdHours) || 0), 0);
     $('#statHours').textContent = totalHours.toFixed(1);
     const totalNm = trips.reduce((s, t) => s + (parseFloat(t.distance) || 0), 0);
     $('#statNm').textContent = totalNm.toFixed(1);
@@ -205,7 +205,8 @@
         </div>
         <div class="trip-card-stats">
           ${t.distance ? `<div class="trip-stat"><span>Dist</span><strong>${t.distance} nm</strong></div>` : ''}
-          ${t.engineHours ? `<div class="trip-stat"><span>Engine</span><strong>${t.engineHours} hrs</strong></div>` : ''}
+          ${t.portHours ? `<div class="trip-stat"><span>Port</span><strong>${t.portHours} hrs</strong></div>` : ''}
+          ${t.stbdHours ? `<div class="trip-stat"><span>Stbd</span><strong>${t.stbdHours} hrs</strong></div>` : ''}
           ${t.wind ? `<div class="trip-stat"><span>Wind</span><strong>${t.wind} kts ${t.windDir || ''}</strong></div>` : ''}
           <div class="trip-stat"><span>Seas</span><strong>${seaLabel(t.seas) || '—'}</strong></div>
         </div>
@@ -440,7 +441,8 @@
       windDir: $('#tripWindDir').value,
       seas: $('#tripSeas').value,
       distance: $('#tripDistance').value,
-      engineHours: $('#tripEngineHours').value,
+      portHours: $('#tripPortHours').value,
+      stbdHours: $('#tripStbdHours').value,
       fuel: $('#tripFuel').value,
       speed: $('#tripSpeed').value,
       crew: $$('.crew-chip.selected').map(c => c.dataset.crewid),
@@ -503,8 +505,12 @@
           <div class="detail-stat-value">${trip.distance || '—'} nm</div>
         </div>
         <div class="detail-stat">
-          <div class="detail-stat-label">Engine Hours</div>
-          <div class="detail-stat-value">${trip.engineHours || '—'} hrs</div>
+          <div class="detail-stat-label">Port Hours</div>
+          <div class="detail-stat-value">${trip.portHours || '—'} hrs</div>
+        </div>
+        <div class="detail-stat">
+          <div class="detail-stat-label">Stbd Hours</div>
+          <div class="detail-stat-value">${trip.stbdHours || '—'} hrs</div>
         </div>
         <div class="detail-stat">
           <div class="detail-stat-label">Fuel Used</div>
@@ -646,7 +652,7 @@
 
     container.innerHTML = crew.map(c => {
       const tripCount = trips.filter(t => (t.crew || []).includes(c.id)).length;
-      const colors = ['#4a9eff', '#f472b6', '#2dd4bf', '#d4a054', '#a78bfa', '#f87171'];
+      const colors = ['#D1AF1C', '#f472b6', '#2dd4bf', '#e8c84a', '#a78bfa', '#f87171'];
       const color = colors[crew.indexOf(c) % colors.length];
       return `
         <div class="crew-card">
@@ -714,9 +720,12 @@
   // ---- Maintenance ----
   function renderMaintenance() {
     // Engine summary
-    const totalEH = trips.reduce((s, t) => s + (parseFloat(t.engineHours) || 0), 0);
+    const totalPort = trips.reduce((s, t) => s + (parseFloat(t.portHours) || 0), 0);
+    const totalStbd = trips.reduce((s, t) => s + (parseFloat(t.stbdHours) || 0), 0);
     const totalF = trips.reduce((s, t) => s + (parseFloat(t.fuel) || 0), 0);
-    $('#totalEngineHours').textContent = totalEH.toFixed(1);
+    const totalEH = totalPort + totalStbd;
+    $('#totalPortHours').textContent = totalPort.toFixed(1);
+    $('#totalStbdHours').textContent = totalStbd.toFixed(1);
     $('#totalFuel').textContent = totalF.toFixed(1);
     $('#avgFuelRate').textContent = totalEH > 0 ? (totalF / totalEH).toFixed(1) : '0';
 
@@ -737,6 +746,7 @@
             <div class="maint-desc">${esc(m.description)}</div>
             <div class="maint-meta">
               <span>${formatDate(m.date)}</span>
+              ${m.engine && m.engine !== 'na' ? `<span>${m.engine === 'port' ? 'Port' : m.engine === 'starboard' ? 'Stbd' : 'Both'} engine</span>` : ''}
               ${m.cost ? `<span>$${m.cost}</span>` : ''}
               ${m.hours ? `<span>${m.hours} hrs labor</span>` : ''}
             </div>
@@ -777,6 +787,15 @@
         </select>
       </div>
       <div class="form-group">
+        <label>Engine</label>
+        <select id="modalMaintEngine">
+          <option value="both">Both Engines</option>
+          <option value="port">Port Engine</option>
+          <option value="starboard">Starboard Engine</option>
+          <option value="na">N/A</option>
+        </select>
+      </div>
+      <div class="form-group">
         <label>Description</label>
         <textarea id="modalMaintDesc" rows="3" placeholder="What was done..."></textarea>
       </div>
@@ -803,6 +822,7 @@
           description: $('#modalMaintDesc').value.trim(),
           date: $('#modalMaintDate').value,
           cost: $('#modalMaintCost').value,
+          engine: $('#modalMaintEngine').value,
         });
         save();
         closeModal();
@@ -815,7 +835,7 @@
   // ---- Settings ----
   function renderSettings() {
     $('#settVesselName').value = settings.vesselName || '';
-    $('#settVesselType').value = settings.vesselType || 'sailboat';
+    $('#settVesselType').value = settings.vesselType || 'powerboat';
     $('#settVesselLength').value = settings.vesselLength || '';
     $('#settVesselYear').value = settings.vesselYear || '';
     $('#settVesselMake').value = settings.vesselMake || '';

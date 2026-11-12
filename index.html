@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0a1628">
+  <meta name="theme-color" content="#000000">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>BravoLog — Digital Boat Log</title>
@@ -19,7 +19,7 @@
     <!-- Splash / Loading -->
     <div id="splash" class="splash">
       <div class="splash-content">
-        <div class="splash-icon">⚓</div>
+        <img src="/bravo-logo.jpg" alt="Bravo" class="splash-icon" style="width:100px;height:100px;border-radius:50%;object-fit:cover;">
         <h1 class="splash-title">BravoLog</h1>
         <p class="splash-sub">Your voyages. Perfected.</p>
         <div class="splash-loader"><div class="loader-bar"></div></div>
@@ -34,6 +34,7 @@
           <button class="menu-btn" id="menuBtn" aria-label="Menu">
             <span></span><span></span><span></span>
           </button>
+          <img src="/bravo-logo.jpg" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover">
           <h1 class="logo">Bravo<span>Log</span></h1>
         </div>
         <div class="top-bar-right">
@@ -49,7 +50,7 @@
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
           <div class="sidebar-brand">
-            <span class="sidebar-icon">⚓</span>
+            <img src="/bravo-logo.jpg" alt="Bravo" class="sidebar-icon" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">
             <span>BravoLog</span>
           </div>
           <button class="sidebar-close" id="sidebarClose">✕</button>
@@ -247,15 +248,15 @@
               <div class="form-grid">
                 <div class="form-group full">
                   <label>Voyage Name</label>
-                  <input type="text" id="tripName" placeholder="e.g., Weekend to Catalina" required>
+                  <input type="text" id="tripName" placeholder="e.g., Weekend to Holland" required>
                 </div>
                 <div class="form-group">
                   <label>Departure Port</label>
-                  <input type="text" id="tripFrom" placeholder="e.g., Marina del Rey" required>
+                  <input type="text" id="tripFrom" placeholder="e.g., Grand Haven" required>
                 </div>
                 <div class="form-group">
                   <label>Arrival Port</label>
-                  <input type="text" id="tripTo" placeholder="e.g., Avalon Harbor">
+                  <input type="text" id="tripTo" placeholder="e.g., Holland">
                 </div>
                 <div class="form-group">
                   <label>Departure Date & Time</label>
@@ -317,8 +318,12 @@
                   <input type="number" id="tripDistance" placeholder="0" min="0" step="0.1">
                 </div>
                 <div class="form-group">
-                  <label>Engine Hours</label>
-                  <input type="number" id="tripEngineHours" placeholder="0" min="0" step="0.1">
+                  <label>Port Engine Hours</label>
+                  <input type="number" id="tripPortHours" placeholder="0" min="0" step="0.1">
+                </div>
+                <div class="form-group">
+                  <label>Stbd Engine Hours</label>
+                  <input type="number" id="tripStbdHours" placeholder="0" min="0" step="0.1">
                 </div>
                 <div class="form-group">
                   <label>Fuel Used (gal)</label>
@@ -436,8 +441,12 @@
           <!-- Engine Hours Summary -->
           <div class="engine-summary glass-card" id="engineSummary">
             <div class="engine-stat">
-              <span class="engine-value" id="totalEngineHours">0</span>
-              <span class="engine-label">Total Engine Hours</span>
+              <span class="engine-value" id="totalPortHours">0</span>
+              <span class="engine-label">Port Hours</span>
+            </div>
+            <div class="engine-stat">
+              <span class="engine-value" id="totalStbdHours">0</span>
+              <span class="engine-label">Stbd Hours</span>
             </div>
             <div class="engine-stat">
               <span class="engine-value" id="totalFuel">0</span>
@@ -470,7 +479,7 @@
               <div class="form-grid">
                 <div class="form-group full">
                   <label>Vessel Name</label>
-                  <input type="text" id="settVesselName" placeholder="e.g., Sea Breeze">
+                  <input type="text" id="settVesselName" placeholder="e.g., BRAVO">
                 </div>
                 <div class="form-group">
                   <label>Vessel Type</label>
@@ -506,7 +515,7 @@
                 </div>
                 <div class="form-group">
                   <label>Home Port</label>
-                  <input type="text" id="settHomePort" placeholder="e.g., Marina del Rey, CA">
+                  <input type="text" id="settHomePort" placeholder="e.g., Grand Haven, MI">
                 </div>
               </div>
               <button class="btn btn-primary" id="saveSettings" style="margin-top:1.5rem">Save Settings</button>
